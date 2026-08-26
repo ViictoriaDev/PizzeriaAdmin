@@ -1,8 +1,0 @@
-<Solution>
-  <Project Path="PizzaMenu.Application/PizzaMenu.Application.csproj" />
-  <Project Path="PizzaMenu.Domain/PizzaMenu.Domain.csproj" />
-  <Project Path="PizzaMenu.Infrastructure/PizzaMenu.Infrastructure.csproj" />
-  <Project Path="PizzaMenu.Tests/PizzaMenu.Tests.csproj" />
-  <Project Path="PizzaMenu/PizzaMenu.Client/PizzaMenu.Client.csproj" />
-  <Project Path="PizzaMenu/PizzaMenu/PizzaMenu.csproj" />
-</Solution>

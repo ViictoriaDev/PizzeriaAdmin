@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="PizzeriaAdmin.Application/PizzeriaAdmin.Application.csproj" />
+  <Project Path="PizzeriaAdmin.Domain/PizzeriaAdmin.Domain.csproj" />
+  <Project Path="PizzeriaAdmin.Infrastructure/PizzeriaAdmin.Infrastructure.csproj" />
+  <Project Path="PizzeriaAdmin.Tests/PizzeriaAdmin.Tests.csproj" />
+  <Project Path="PizzeriaAdmin/PizzeriaAdmin.Client/PizzeriaAdmin.Client.csproj" />
+  <Project Path="PizzeriaAdmin/PizzeriaAdmin/PizzeriaAdmin.csproj" />
+</Solution>

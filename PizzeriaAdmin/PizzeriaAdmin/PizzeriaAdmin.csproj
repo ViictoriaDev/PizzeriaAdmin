@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <UserSecretsId>6de8d726-e65f-4395-a39b-a4d220673dd2</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\PizzeriaAdmin.Application\PizzeriaAdmin.Application.csproj" />
+    <ProjectReference Include="..\..\PizzeriaAdmin.Infrastructure\PizzeriaAdmin.Infrastructure.csproj" />
+    <ProjectReference Include="..\PizzeriaAdmin.Client\PizzeriaAdmin.Client.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.9" />
+  </ItemGroup>
+
+</Project>
