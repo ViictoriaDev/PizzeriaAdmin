@@ -1,10 +1,8 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using PizzeriaAdmin.Application.Common.Results;
 
 namespace PizzeriaAdmin.Application.Pizzas.GetAllPizzas
 {
     public record GetAllPizzasQuery()
-    : IRequest<GetAllPizzasResponse>; 
+    : IRequest<Result<GetAllPizzasResponse>>; 
 }

@@ -13,7 +13,7 @@ namespace PizzeriaAdmin.Infrastructure.Mappings
         {
             builder.ToTable("PIZZAS");
 
-     dotnet add package       builder.HasKey(pizza => pizza.Id);
+            builder.HasKey(pizza => pizza.Id);
 
             builder.Property(pizza => pizza.Id)
                 .HasColumnName("ID")

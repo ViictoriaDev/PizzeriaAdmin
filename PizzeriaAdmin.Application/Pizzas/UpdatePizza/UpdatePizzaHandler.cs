@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using PizzeriaAdmin.Application.Common.Results;
 using PizzeriaAdmin.Application.Services;
 using PizzeriaAdmin.Domain.Pizzas;
 
@@ -7,14 +8,19 @@ namespace PizzeriaAdmin.Application.Pizzas.UpdatePizza
     public class UpdatePizzaHandler(
         IPizzaRepository repository,
         IPizzaService service)
-        : IRequestHandler<UpdatePizzaCommand, UpdatePizzaResponse>
+        : IRequestHandler<UpdatePizzaCommand, Result<UpdatePizzaResponse>>
     {
-        public async Task<UpdatePizzaResponse> Handle(UpdatePizzaCommand request, CancellationToken ct)
+        public async Task<Result<UpdatePizzaResponse>> Handle(UpdatePizzaCommand request, CancellationToken ct)
         {
-            var pizza = await repository.GetByIdAsync(request.Id)
-                ?? throw new KeyNotFoundException("Pizza não encontrada.");
+            var pizza = await repository.GetByIdAsync(request.Id);
 
-            await service.EnsurePizzaNameIsUniqueAsync(request.Name, request.Id);
+            if (pizza is null)
+                return PizzaErrors.NotFound(request.Id);
+
+            var nameValidation = await service.EnsurePizzaNameIsUniqueAsync(request.Name, request.Id);
+
+            if (nameValidation.IsFailure)
+                return nameValidation.Error!;
 
             pizza.Update(
                 request.Name,

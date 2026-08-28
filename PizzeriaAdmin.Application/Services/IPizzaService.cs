@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PizzeriaAdmin.Application.Common.Results;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +7,6 @@ namespace PizzeriaAdmin.Application.Services
 {
     public interface IPizzaService
     {
-        Task EnsurePizzaNameIsUniqueAsync(string name, Guid? ignoredPizzaId = null);
+        Task<Result> EnsurePizzaNameIsUniqueAsync(string name, Guid? pizzaIdToIgnore = null);
     }
 }

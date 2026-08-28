@@ -1,12 +1,13 @@
 ﻿using MediatR;
+using PizzeriaAdmin.Application.Common.Results;
 using PizzeriaAdmin.Domain.Pizzas;
 
 namespace PizzeriaAdmin.Application.Pizzas.GetAllPizzas
 {
     public class GetAllPizzasHandler(IPizzaRepository repository)
-    : IRequestHandler<GetAllPizzasQuery, GetAllPizzasResponse>
+    : IRequestHandler<GetAllPizzasQuery, Result<GetAllPizzasResponse>>
     {
-        public async Task<GetAllPizzasResponse> Handle(GetAllPizzasQuery request, CancellationToken ct)
+        public async Task<Result<GetAllPizzasResponse>> Handle(GetAllPizzasQuery request, CancellationToken ct)
     {
             var pizzas = await repository.GetAllAsync();
 

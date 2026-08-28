@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using PizzeriaAdmin.Application.Common.Results;
 using PizzeriaAdmin.Application.Services;
 using PizzeriaAdmin.Domain.Pizzas;
 using System;
@@ -9,12 +10,15 @@ namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
 {
     public class CreatePizzaHandler(
         IPizzaRepository repository,
-        IPizzaService service)
-        : IRequestHandler<CreatePizzaCommand, CreatePizzaResponse>
+        IPizzaService service
+    ) : IRequestHandler<CreatePizzaCommand, Result<CreatePizzaResponse>>
     {
-        public async Task<CreatePizzaResponse> Handle(CreatePizzaCommand request, CancellationToken ct)
+        public async Task<Result<CreatePizzaResponse>> Handle(CreatePizzaCommand request, CancellationToken ct)
         {
-            await service.EnsurePizzaNameIsUniqueAsync(request.Name);
+            var nameValidation = await service.EnsurePizzaNameIsUniqueAsync(request.Name);
+
+            if (nameValidation.IsFailure)
+                return nameValidation.Error!;
 
             var pizza = new Pizza(
                 request.Name,

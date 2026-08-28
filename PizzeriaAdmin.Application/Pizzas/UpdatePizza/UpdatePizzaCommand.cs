@@ -1,10 +1,8 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using PizzeriaAdmin.Application.Common.Results;
 
 namespace PizzeriaAdmin.Application.Pizzas.UpdatePizza
 {
     public record UpdatePizzaCommand(Guid Id, string Name, string Description, decimal Price, bool IsAvailable
-    ) : IRequest<UpdatePizzaResponse>;
+    ) : IRequest<Result<UpdatePizzaResponse>>;
 }

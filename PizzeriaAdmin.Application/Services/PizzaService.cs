@@ -1,20 +1,22 @@
-﻿using PizzeriaAdmin.Domain.Pizzas;
+﻿using PizzeriaAdmin.Application.Common.Results;
+using PizzeriaAdmin.Application.Pizzas;
+using PizzeriaAdmin.Domain.Pizzas;
 
 namespace PizzeriaAdmin.Application.Services
 {
     public class PizzaService(IPizzaRepository repository) : IPizzaService
     {
-        public async Task EnsurePizzaNameIsUniqueAsync(string name, Guid? ignoredPizzaId = null)
+        public async Task<Result> EnsurePizzaNameIsUniqueAsync(string name, Guid? pizzaIdToIgnore = null)
         {
             var existingPizza = await repository.GetByNameAsync(name);
 
             if (existingPizza is null)
-                return;
+                return Result.Success();
 
-            if (ignoredPizzaId.HasValue && existingPizza.Id == ignoredPizzaId.Value)
-                return;
+            if (pizzaIdToIgnore.HasValue && existingPizza.Id == pizzaIdToIgnore.Value)
+                return Result.Success();
 
-            throw new InvalidOperationException("Já existe uma pizza cadastrada com esse nome");
+            return PizzaErrors.DuplicateName(name);
         }
     }
 }

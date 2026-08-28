@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Text;
 using MediatR;
+using PizzeriaAdmin.Application.Common.Results;
 
 namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
 {
@@ -11,5 +12,5 @@ namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
         string Description,
         decimal Price,
         bool IsAvailable
-    ) : IRequest<CreatePizzaResponse>;
+    ) : IRequest<Result<CreatePizzaResponse>>;
 }
