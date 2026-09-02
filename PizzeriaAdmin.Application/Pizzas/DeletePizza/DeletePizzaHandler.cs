@@ -16,7 +16,14 @@ namespace PizzeriaAdmin.Application.Pizzas.DeletePizza
 
             await repository.DeleteAsync(pizza);
 
-            return new DeletePizzaResponse(pizza.Id, pizza.Name, pizza.Description, pizza.Price, pizza.IsAvailable);
+            return new DeletePizzaResponse(
+                pizza.Id,
+                pizza.Name,
+                pizza.Description,
+                pizza.Price,
+                pizza.Size,
+                pizza.IsAvailable
+                );
         }
     }
 }

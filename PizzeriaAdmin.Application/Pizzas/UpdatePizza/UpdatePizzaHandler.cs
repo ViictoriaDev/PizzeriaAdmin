@@ -26,12 +26,19 @@ namespace PizzeriaAdmin.Application.Pizzas.UpdatePizza
                 request.Name,
                 request.Description,
                 request.Price,
+                request.Size,
                 request.IsAvailable
             );
 
             await repository.UpdateAsync(pizza);
 
-            return new UpdatePizzaResponse(pizza.Id, pizza.Name, pizza.Description, pizza.Price, pizza.IsAvailable);
+            return new UpdatePizzaResponse(
+                pizza.Id, 
+                pizza.Name, 
+                pizza.Description, 
+                pizza.Price,
+                pizza.Size,
+                pizza.IsAvailable);
         }
     }
 } 

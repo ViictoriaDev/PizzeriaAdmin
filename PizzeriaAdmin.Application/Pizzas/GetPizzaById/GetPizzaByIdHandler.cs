@@ -17,7 +17,13 @@ namespace PizzeriaAdmin.Application.Pizzas.GetPizzaById
             if (pizza is null)
                 return PizzaErrors.NotFound(request.Id);
 
-            return new GetPizzaByIdResponse(pizza.Id, pizza.Name, pizza.Description, pizza.Price, pizza.IsAvailable);
+            return new GetPizzaByIdResponse(
+                pizza.Id,
+                pizza.Name, 
+                pizza.Description,
+                pizza.Price,
+                pizza.Size,
+                pizza.IsAvailable);
         }
     }
 }

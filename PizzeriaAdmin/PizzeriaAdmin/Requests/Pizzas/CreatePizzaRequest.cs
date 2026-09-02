@@ -1,4 +1,11 @@
-﻿namespace PizzeriaAdmin.Requests.Pizzas
+﻿using PizzeriaAdmin.Domain.Enums;
+
+namespace PizzeriaAdmin.Requests.Pizzas
 {
-    public record CreatePizzaRequest(string Name, string Description, decimal Price, bool IsAvailable);
+    public record CreatePizzaRequest(
+        string Name,
+        string Description,
+        decimal Price,
+        EPizzaSize Size,
+        bool IsAvailable);
 }

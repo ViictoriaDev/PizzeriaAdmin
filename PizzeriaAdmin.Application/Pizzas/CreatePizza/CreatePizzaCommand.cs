@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net;
-using System.Text;
-using MediatR;
+﻿using MediatR;
 using PizzeriaAdmin.Application.Common.Results;
+using PizzeriaAdmin.Domain.Enums;
 
 namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
 {
@@ -11,6 +8,7 @@ namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
         string Name,
         string Description,
         decimal Price,
+        EPizzaSize Size,
         bool IsAvailable
     ) : IRequest<Result<CreatePizzaResponse>>;
 }

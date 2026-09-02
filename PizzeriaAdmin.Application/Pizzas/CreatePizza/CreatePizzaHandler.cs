@@ -2,6 +2,7 @@
 using PizzeriaAdmin.Application.Common.Results;
 using PizzeriaAdmin.Application.Services;
 using PizzeriaAdmin.Domain.Pizzas;
+using PizzeriaAdmin.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -24,7 +25,8 @@ namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
                 request.Name,
                 request.Description,
                 request.Price,
-                request.IsAvailable
+                request.IsAvailable,
+                request.Size
             );
 
             await repository.AddAsync(pizza);
@@ -35,6 +37,7 @@ namespace PizzeriaAdmin.Application.Pizzas.CreatePizza
                 pizza.Description,
                 pizza.Price,
                 pizza.IsAvailable,
+                pizza.Size,
                 pizza.CreatedAt
             );
         }

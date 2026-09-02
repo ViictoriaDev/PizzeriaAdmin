@@ -42,6 +42,7 @@ public class PizzasController(IMediator mediator) : ControllerBase
             request.Name,
             request.Description,
             request.Price,
+            request.Size,
             request.IsAvailable
         );
 
@@ -64,6 +65,7 @@ public class PizzasController(IMediator mediator) : ControllerBase
             request.Name,
             request.Description,
             request.Price,
+            request.Size,
             request.IsAvailable
         );
 

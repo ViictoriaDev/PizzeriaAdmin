@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Text;
+﻿using PizzeriaAdmin.Domain.Enums;
 
 namespace PizzeriaAdmin.Domain.Pizzas
 {
@@ -11,6 +8,7 @@ namespace PizzeriaAdmin.Domain.Pizzas
         public string Description { get; private set; }
         public decimal Price { get; private set; }
         public bool IsAvailable { get; private set; }
+        public EPizzaSize Size { get; private set; }
 
         private Pizza()
         {
@@ -18,23 +16,25 @@ namespace PizzeriaAdmin.Domain.Pizzas
             Description = string.Empty;
         }
 
-        public Pizza(string name, string description, decimal price, bool isAvailable)
+        public Pizza(string name, string description, decimal price, bool isAvailable, EPizzaSize size)
         {
-            Validate(name, description, price);
+            Validate(name, description, price, size);
 
             Name = name;
             Description = description;
             Price = price;
             IsAvailable = isAvailable;
+            Size = size;
         }
 
-        public void Update(string name, string description, decimal price, bool isAvailable)
+        public void Update(string name, string description, decimal price, EPizzaSize size, bool isAvailable)
         {
-            Validate(name, description, price);
+            Validate(name, description, price, size);
 
             Name = name;
             Description = description;
             Price = price;
+            Size = size;
             IsAvailable = isAvailable;
 
             SetUpdatedAt();
@@ -52,7 +52,7 @@ namespace PizzeriaAdmin.Domain.Pizzas
             SetUpdatedAt();
         }
 
-        public static void Validate(string name, string description, decimal price)
+        public static void Validate(string name, string description, decimal price, EPizzaSize size)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("O nome da pizza é obrigatório.", nameof(name));
@@ -68,6 +68,9 @@ namespace PizzeriaAdmin.Domain.Pizzas
 
             if (price <= 0)
                 throw new ArgumentException("O preço da pizza deve ser maior que zero.", nameof(price));
+
+            if (!Enum.IsDefined(size))
+                    throw new ArgumentException("O tamanho da pizza precisa ser válido", nameof(size));
         }
     }
 }

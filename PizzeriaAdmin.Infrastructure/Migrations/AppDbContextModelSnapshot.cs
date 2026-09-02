@@ -54,6 +54,10 @@ namespace PizzeriaAdmin.Infrastructure.Migrations
                         .HasColumnType("DECIMAL(10,2)")
                         .HasColumnName("PRICE");
 
+                    b.Property<int>("Size")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("SIZE");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("TIMESTAMP(7)")
                         .HasColumnName("UPDATED_AT");

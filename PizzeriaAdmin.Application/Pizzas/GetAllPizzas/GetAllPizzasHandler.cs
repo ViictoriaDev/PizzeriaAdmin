@@ -16,6 +16,7 @@ namespace PizzeriaAdmin.Application.Pizzas.GetAllPizzas
                 pizza.Name,
                 pizza.Description,
                 pizza.Price,
+                pizza.Size,
                 pizza.IsAvailable
             ));
 

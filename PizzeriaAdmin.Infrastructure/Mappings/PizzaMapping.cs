@@ -34,6 +34,12 @@ namespace PizzeriaAdmin.Infrastructure.Mappings
                 .HasPrecision(10, 2)
                 .IsRequired();
 
+            builder.Property(pizza => pizza.Size)
+                .HasColumnName("SIZE")
+                .HasConversion<int>()
+                .HasColumnType("NUMBER(10)")
+                .IsRequired();
+
             builder.Property(pizza => pizza.IsAvailable)
                 .HasColumnName("IS_AVAILABLE")
                 .HasConversion<int>()
